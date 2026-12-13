@@ -30,4 +30,4 @@ Open [localhost:3000](http://localhost:3000). Run the automated checks with Node
 node --test
 ```
 
-GitHub Pages publishes the same files from `main:/docs`.
+To publish the demo on GitHub Pages, open this repository’s **Settings → Pages**, choose **Deploy from a branch**, and save `main` with the `/docs` folder.
