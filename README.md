@@ -30,6 +30,24 @@ Open [localhost:3000](http://localhost:3000). Run the automated checks with Node
 node --test
 ```
 
+## Retained qualification
+
+The [sandbox qualification report](docs/qualification-01/REPORT.md) records the
+pinned browser demonstration, all 31 target subsets, altered-plan controls and
+seven deliberately broken code copies. Its first harness failure and corrected
+rerun are retained separately. Browser checks cover five Chromium viewport sizes;
+they do not establish Safari or physical iPad compatibility. The four original
+build packets are preserved as history, separate from current results.
+
+Repeat the additional mutation controls with Node.js 20 or later:
+
+```sh
+node tools/qualify-mutations.mjs /tmp/scatter-mutations-new
+```
+
+The output directory must not already exist. The runner changes only disposable
+copies and expects the tests to reject every deliberately broken copy.
+
 To publish the demo on GitHub Pages, open this repository’s **Settings → Pages**, choose **Deploy from a branch**, and save `main` with the `/ (root)` folder. The root `index.html` opens the dashboard, and `site/` contains its assets.
 
 ## License
