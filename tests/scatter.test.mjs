@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkControls, createSandbox, freeze, preview, runFrozen, sha256 } from '../docs/scatter.mjs';
+import { checkControls, createSandbox, freeze, preview, runFrozen, sha256 } from '../site/scatter.mjs';
 
 test('the five browser lab controls pass', async () => {
   const results = await checkControls();

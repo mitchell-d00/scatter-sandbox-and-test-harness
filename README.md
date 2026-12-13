@@ -21,7 +21,7 @@ The **Testing lab** runs five controls in a separate in-memory sandbox. It check
 Serve the static site on localhost so Web Crypto is available.
 
 ```sh
-python3 -m http.server 3000 --bind 127.0.0.1 --directory docs
+python3 -m http.server 3000 --bind 127.0.0.1 --directory .
 ```
 
 Open [localhost:3000](http://localhost:3000). Run the automated checks with Node.js 20 or later.
@@ -30,4 +30,8 @@ Open [localhost:3000](http://localhost:3000). Run the automated checks with Node
 node --test
 ```
 
-To publish the demo on GitHub Pages, open this repository’s **Settings → Pages**, choose **Deploy from a branch**, and save `main` with the `/docs` folder.
+To publish the demo on GitHub Pages, open this repository’s **Settings → Pages**, choose **Deploy from a branch**, and save `main` with the `/ (root)` folder. The root `index.html` opens the dashboard, and `site/` contains its assets.
+
+## License
+
+Scatter is released under the [MIT License](LICENSE).
