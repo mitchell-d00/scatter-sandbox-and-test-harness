@@ -1,0 +1,31 @@
+name: Sandbox qualification
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native-and-mutations:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node: ['20', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Native contracts
+        run: node --test --test-reporter=tap tests/*.test.mjs > native.tap
+      - name: Behavioral mutation controls
+        run: node tools/qualify-mutations.mjs mutation-results > mutations.json
+      - name: Retain results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scatter-node-${{ matrix.node }}
+          path: |
+            native.tap
+            mutations.json
+            mutation-results/
