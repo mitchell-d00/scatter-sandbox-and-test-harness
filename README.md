@@ -1,2 +1,33 @@
-# scatter-sandbox-and-test-harness
-Sandbox inspection snapshot, publishing workflow scripts, and iterative test harness with fixtures for scatter repository proposals, validation, auditing, and governance specs
+# Scatter
+
+Scatter is a sandbox and test harness for coordinated repository updates.
+
+**[Open the interactive Scatter site](https://mitchell-d00.github.io/scatter-sandbox-and-test-harness/)** · [Run locally](#run-locally)
+
+The public site is a browser simulation with five synthetic repositories. All updates and receipts stay in the tab. The simulation uses no credentials and makes no live repository writes.
+
+## Try the demo
+
+1. Pick repositories or use **Select sample batch** to exercise all five repositories.
+2. Select **Preview selected** and expand a repository to review its proposed file and base revision.
+3. **Freeze reviewed plan** records a SHA-256 over the exact targets, base revisions, branch names, paths, and file bytes.
+4. **Run frozen batch** checks current simulated state and records what happened for each repository. The sample verifies two writes, skips the changed base and existing branch, and records one policy-blocked failure.
+5. Inspect or download the receipts. Run the batch again to see how existing branches affect a replay, or use **Reset demo** to clear the tab’s state.
+
+The **Testing lab** runs five controls in a separate in-memory sandbox. It checks empty selection, changed payload bytes, mixed outcomes, file readback, and repeated execution.
+
+## Run locally
+
+Serve the static site on localhost so Web Crypto is available.
+
+```sh
+python3 -m http.server 3000 --bind 127.0.0.1 --directory docs
+```
+
+Open [localhost:3000](http://localhost:3000). Run the automated checks with Node.js 20 or later.
+
+```sh
+node --test
+```
+
+GitHub Pages publishes the same files from `main:/docs`.

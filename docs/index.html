@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Scatter is an interactive sandbox and test harness for previewing, freezing, and verifying a batch of repository updates.">
+  <meta name="theme-color" content="#151d25">
+  <title>Scatter · Repository update sandbox</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <aside class="sidebar">
+    <a class="brand" href="#workspace"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Scatter<small>Repository sandbox</small></span></a>
+    <nav aria-label="Scatter workspace">
+      <a href="#workspace" aria-current="location"><span aria-hidden="true">◈</span> Workspace</a>
+      <a href="#frozen"><span aria-hidden="true">▤</span> Frozen batch</a>
+      <a href="#receipts"><span aria-hidden="true">≡</span> Receipts</a>
+      <a href="#laboratory"><span aria-hidden="true">⊡</span> Testing lab</a>
+    </nav>
+    <a class="source" href="https://github.com/mitchell-d00/scatter-sandbox-and-test-harness">Source on GitHub</a>
+  </aside>
+  <main>
+    <header class="topbar"><span>Interactive demonstration</span><button class="quiet" id="reset" type="button">Reset demo</button></header>
+    <div class="content">
+      <section class="intro" id="workspace" aria-labelledby="intro-title">
+        <p class="notice"><span class="status-dot"></span> Browser simulation using synthetic repositories</p>
+        <h1 id="intro-title">Review the batch<br class="wide-break"> before it runs.</h1>
+        <p class="intro-copy">Choose repositories, inspect the exact files, and freeze the plan. Run it to see which changes are verified, skipped, or blocked.</p>
+      </section>
+      <div class="work-grid">
+        <section class="panel" aria-labelledby="select-title">
+          <header class="panel-head">
+            <div><h2 id="select-title">Choose targets</h2><p>Every repository starts unselected.</p></div>
+            <button class="quiet" id="sample" type="button">Select sample batch</button>
+          </header>
+          <fieldset id="targets"><legend class="sr-only">Synthetic repositories</legend></fieldset>
+          <footer class="panel-foot"><span id="selection" aria-live="polite">0 selected</span><button id="preview" type="button" disabled>Preview selected</button></footer>
+        </section>
+        <section class="panel plan" id="frozen" aria-labelledby="frozen-title">
+          <header class="panel-head">
+            <div><h2 id="frozen-title">Frozen batch</h2><p>SHA-256 binds the targets, base revisions, and exact file bytes.</p></div>
+            <span class="tag" id="plan-state">No plan</span>
+          </header>
+          <div class="plan-body" id="plan-body"><p class="empty">Select targets and preview the proposed changes here.</p></div>
+          <footer class="panel-foot"><button class="quiet" id="freeze" type="button" disabled>Freeze reviewed plan</button><button id="run" type="button" disabled>Run frozen batch</button></footer>
+        </section>
+      </div>
+      <p id="feedback" role="status"></p>
+      <section class="panel section" id="receipts" aria-labelledby="receipts-title">
+        <header class="panel-head"><div><h2 id="receipts-title">Receipts</h2><p>Inspect the outcome and file readback for each attempted target.</p></div><button class="quiet" id="download" type="button" disabled>Download JSON</button></header>
+        <div id="receipt-body" class="section-body"><p class="empty">Run a frozen batch to see its receipts.</p></div>
+      </section>
+      <section class="panel section" id="laboratory" aria-labelledby="lab-title">
+        <header class="panel-head"><div><h2 id="lab-title">Testing lab</h2><p>Run five controls in a separate synthetic workspace.</p></div><button class="quiet" id="test" type="button">Run controls</button></header>
+        <div id="lab-body" class="section-body"><p class="empty">Controls cover empty selection, tampering, mixed outcomes, byte readback, and replay.</p></div>
+      </section>
+      <footer class="bottom">Scatter runs locally in this tab. Reset or reload to clear the sandbox.</footer>
+    </div>
+  </main>
+</body>
+</html>
