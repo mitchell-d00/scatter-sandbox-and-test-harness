@@ -2,7 +2,7 @@
 
 Scatter is a sandbox and test harness for coordinated repository updates.
 
-**[Open the interactive Scatter site](https://mitchell-d00.github.io/scatter-sandbox-and-test-harness/)** · [Run locally](#run-locally)
+**[Open the interactive Scatter site](https://mitchell-d00.github.io/scatter-sandbox-and-test-harness/index.html)** · [Run locally](#run-locally)
 
 The public site is a browser simulation with five synthetic repositories. All updates and receipts stay in the tab. The simulation uses no credentials and makes no live repository writes.
 
