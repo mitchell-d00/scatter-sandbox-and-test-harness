@@ -1,5 +1,8 @@
 # Scatter
 
+[28 December evidence crosswalk](https://github.com/mitchell-d00/B-Tests/blob/c1d5e4df736dac8085cecd1656e5fadbb0625f9e/docs/research/native-growth-20261228/README.md) links this MIT project to the dated MPLPB/Nabu research record and current stress replay. This repository keeps its own implementation, formats and qualification scope.
+The crosswalk retains Scatter as a synthetic browser simulation; it does not claim live Git writes or credentials.
+
 Scatter is a sandbox and test harness for coordinated repository updates.
 
 **[Open the interactive Scatter site](https://mitchell-d00.github.io/scatter-sandbox-and-test-harness/index.html)** · [Run locally](#run-locally)
